@@ -7,6 +7,7 @@ use App\Http\Controllers\TimetableEntryController;
 use App\Http\Controllers\ReviewController;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\CourseFavoriteController;
+use App\Http\Controllers\EntryApprovalController;
 Route::get('/', function () {
     return view('welcome');
 });
@@ -27,6 +28,14 @@ Route::middleware('auth')->group(function () {
     Route::get('/courses', [CourseController::class, 'index']);
     Route::post('/courses/{course}/favorite',[CourseFavoriteController::class,'store']);
     Route::delete('/courses/{course}/favorite',[CourseFavoriteController::class,'destroy']);
+});
+Route::middleware(['auth','admin'])->group(function(){
+    Route::get('/admin/entries',
+    [EntryApprovalController::class,'index']);
+    Route::post('/admin/entries/{entry}/approve',
+    [EntryApprovalController::class,'approve']);
+    Route::post('/admin/entries/{entry}/reject',
+    [EntryApprovalController::class,'reject']);
 });
 Route::post('/reviews',[ReviewController::class,'store'])
 ->middleware('auth');
