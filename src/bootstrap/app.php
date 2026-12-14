@@ -15,6 +15,9 @@ return Application::configure(basePath: dirname(__DIR__))
         $middleware->redirectUsersTo('/entries');
         //    $middleware->validateCsrfTokens(except: [
         //'reviews',]);
+        $middleware->alias([
+            'admin'=>\App\Http\Middleware\AdminMiddleware::class,
+        ]);
     })
     ->withExceptions(function (Exceptions $exceptions): void {
         //

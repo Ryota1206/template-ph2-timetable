@@ -32,6 +32,7 @@
                 <th>担当教員</th>
                 <th>教室</th>
                 <th>タグ</th>
+                <th>受講者数</th>
                 <th>気になる人数</th>
                 <th>登録状況</th>
 </tr>
@@ -48,6 +49,7 @@
         <a href="/courses/?tag_id={{$tag->id}}&q={{$keyword}}">
         {{$tag->name}}</a>
         @endforeach</td>
+    <td>{{$course->users_count}}人/定員{{$course->capacity}}人</td>
     <td>{{$course->favorited_by_users_count}}人
         @if($course->is_favorited)
         <form method="POST" action="/courses/{{$course->id}}/favorite">
@@ -76,7 +78,7 @@
 </tr>
 @empty
 <tr>
-    <td colspan="8">該当する授業はありません。</td>
+    <td colspan="9">該当する授業はありません。</td>
 </tr>
 @endforelse
 </table>

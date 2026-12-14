@@ -17,6 +17,9 @@ class CourseController extends Controller
         $courseQuery = Course::with(['entries' => fn ($query) => $query->where('user_id', $request->user()->id),
         'tags']);
         $courseQuery->withCount('favoritedByUsers');
+        $courseQuery->withCount([
+            'users'=>fn($users)=>$users->where('timetable_entries.status','approved'),
+        ]);
         $courseQuery->withExists([
             'favoritedByUsers as is_favorited'=> fn($query)=>
             $query->where('users.id',$request->user()->id),
@@ -52,10 +55,14 @@ class CourseController extends Controller
     public function show(Course $course)
     {
         $reviews = $course->reviews()->with('user')->get();
+        $approvedUsers = $course->users()
+        ->where('timetable_entries.status','approved')
+        ->get();
 
         return view('courses.show',[
             'course'=>$course,
             'reviews'=>$reviews,
+            'approvedUsers'=>$approvedUsers,
         ]);
     }
 }
