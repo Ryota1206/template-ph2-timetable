@@ -11,6 +11,9 @@
         <button type="submit">ログアウト</button>
     </form>
     <h1>自分の時間割</h1>
+    @error('entry')
+        <p role="alert">{{ $message }}</p>
+    @enderror
     <form action="/courses" method="GET">
         <button type="submit">授業を登録する</button>
     </form>

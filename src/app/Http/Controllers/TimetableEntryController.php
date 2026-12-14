@@ -63,10 +63,22 @@ class TimetableEntryController extends Controller
             'courses'=>$courses
         ]);
     }
-    public function destroy($id){
-        $entry =TimetableEntry::findOrFail($id);
+    public function destroy($id)
+    {
+        $entry = TimetableEntry::findOrFail($id);
         Gate::authorize('delete', $entry);
-        $entry->delete();
+
+        $deleted = TimetableEntry::whereKey($entry->id)
+            ->where('user_id', $entry->user_id)
+            ->where('status', 'pending')
+            ->delete();
+
+        if ($deleted === 0) {
+            return redirect('/entries')->withErrors([
+                'entry' => '申請中の申請だけ取り消せます。',
+            ]);
+        }
+
         return redirect('/entries');
     }
 }
